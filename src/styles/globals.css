@@ -1,0 +1,263 @@
+/* Global Styles */
+:root {
+  --color-bg: #0a0a0f;
+  --color-surface: #16161f;
+  --color-text: #f5f5f7;
+  --color-primary: #c9a962;
+  --color-secondary: #6b7280;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+}
+
+.main-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--color-bg);
+}
+
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+/* 3D Perspective Container */
+.perspective-container {
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}
+
+/* Floating 3D Cards */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s ease;
+  will-change: transform;
+}
+
+.card-3d:hover {
+  transform: translateZ(30px) rotateX(-5deg) rotateY(5deg);
+  box-shadow: 
+    0 25px 50px -12px rgba(201, 169, 98, 0.25),
+    0 0 80px -20px rgba(201, 169, 98, 0.3);
+}
+
+/* Glowing border effect */
+.glow-border {
+  position: relative;
+}
+
+.glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, var(--color-primary), transparent, var(--color-primary));
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.glow-border:hover::before {
+  opacity: 1;
+}
+
+/* Animated gradient background */
+.hero-gradient {
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(201, 169, 98, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(201, 169, 98, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(22, 22, 31, 1) 0%, var(--color-bg) 100%);
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateZ(0); }
+  50% { transform: translateY(-20px) translateZ(20px); }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+.float-delay-1 { animation-delay: -2s; }
+.float-delay-2 { animation-delay: -4s; }
+
+/* Staggered entrance animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px) translateZ(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+  }
+}
+
+@keyframes fadeScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateZ(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateZ(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  opacity: 0;
+}
+
+.animate-fade-scale {
+  animation: fadeScale 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  opacity: 0;
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+
+/* Geometric shapes */
+.geo-shape {
+  position: absolute;
+  border: 1px solid rgba(201, 169, 98, 0.2);
+  pointer-events: none;
+}
+
+/* Custom scrollbar */
+.main-wrapper::-webkit-scrollbar {
+  width: 8px;
+}
+
+.main-wrapper::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+.main-wrapper::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 4px;
+}
+
+/* Section transitions */
+section {
+  position: relative;
+}
+
+/* Interactive cursor glow */
+.cursor-glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(201, 169, 98, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Project card styles */
+.project-card {
+  background: linear-gradient(135deg, var(--color-surface) 0%, rgba(22, 22, 31, 0.8) 100%);
+  border: 1px solid rgba(201, 169, 98, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+/* Skill bar */
+.skill-bar {
+  height: 4px;
+  background: rgba(201, 169, 98, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.skill-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), #e8d5a3);
+  border-radius: 2px;
+  transform-origin: left;
+  animation: skillGrow 1.5s ease-out forwards;
+}
+
+@keyframes skillGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Navigation */
+nav a {
+  position: relative;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-primary);
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* Button styles */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), #b8944f);
+  color: var(--color-bg);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #e8d5a3, var(--color-primary));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-secondary {
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(201, 169, 98, 0.1);
+}
